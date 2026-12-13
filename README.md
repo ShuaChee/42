@@ -31,3 +31,4 @@
 - `notes/zyt120w-b.md`: реверс-инжиниринг LED-модуля ZYT120W-B (components № 103).
 - `notes/3led-ctr-v03.md`: разбор LED-контроллера 3LED CTR_V03 на S3F9454 (components № 104), в работе.
 - `notes/sharp-lm64p83l.md`: ЖК-панель Sharp LM64P83L (components № 111), распиновка и план запуска; отложено до готовности БП на LM317.
+- `notes/lm317-psu.md`: лабораторный БП на LM317 — схема, пределы тока, нагрев, подключение Deek-Robot, список покупок.
