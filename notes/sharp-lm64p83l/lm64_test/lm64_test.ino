@@ -16,13 +16,9 @@
 #endif
 #include "driver/gpio.h"
 #include "esp_heap_caps.h"
-#if __has_include("esp_private/periph_ctrl.h")
-#include "esp_private/periph_ctrl.h"   // ядро Arduino 3.x
-#else
-#include "driver/periph_ctrl.h"        // ядро Arduino 2.x
-#endif
 #include "esp_rom_gpio.h"
 #include "rom/lldesc.h"
+#include "soc/dport_reg.h"
 #include "soc/gpio_sig_map.h"
 #include "soc/i2s_struct.h"
 #include "lm64_frame.h"
@@ -52,7 +48,10 @@ static bool allocFrame() {
 }
 
 static void startScan() {
-  periph_module_enable(PERIPH_I2S1_MODULE);
+  // Включаем I2S1 напрямую через регистры: одинаково работает в пакетах esp32 3.x и 4.x
+  DPORT_SET_PERI_REG_MASK(DPORT_PERIP_CLK_EN_REG, DPORT_I2S1_CLK_EN);
+  DPORT_SET_PERI_REG_MASK(DPORT_PERIP_RST_EN_REG, DPORT_I2S1_RST);
+  DPORT_CLEAR_PERI_REG_MASK(DPORT_PERIP_RST_EN_REG, DPORT_I2S1_RST);
   for (int i = 0; i < 7; i++) {
     gpio_reset_pin((gpio_num_t)PINS[i]);
     gpio_set_direction((gpio_num_t)PINS[i], GPIO_MODE_OUTPUT);
