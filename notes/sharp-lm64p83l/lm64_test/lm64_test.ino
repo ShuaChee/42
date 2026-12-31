@@ -11,6 +11,9 @@
 // DISP (4): 10 кОм на землю; включается вручную перемычкой на +5 В.
 // DL0-DL3 (12-15): на землю.
 #include <Arduino.h>
+#if !CONFIG_IDF_TARGET_ESP32
+#error "Vybrana ne ta plata: Tools > Board > esp32 > ESP32 Dev Module (ne S2, S3, C3)"
+#endif
 #include "driver/gpio.h"
 #include "esp_heap_caps.h"
 #if __has_include("esp_private/periph_ctrl.h")
